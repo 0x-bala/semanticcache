@@ -1,0 +1,817 @@
+{
+ "description": "Labeled question pairs for semantic-cache accuracy checks. label='same': the cached answer is a correct answer to `query` (safe to serve). label='different': serving the cached answer would be wrong or stale. Add 'known_gap': true to a 'different' pair the cache is known to serve wrongly (it is reported, not failed).",
+ "pairs": [
+  {
+   "id": "s001",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who wrote Hamlet?",
+   "query": "Who is the author of Hamlet?"
+  },
+  {
+   "id": "s002",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who wrote Hamlet?",
+   "query": "Can you tell me who wrote the play Hamlet?"
+  },
+  {
+   "id": "s003",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the capital of France?",
+   "query": "Capital city of France?"
+  },
+  {
+   "id": "s004",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the capital of France?",
+   "query": "What's the capital of France?"
+  },
+  {
+   "id": "s005",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the capital of Japan?",
+   "query": "Which city is the capital of Japan?"
+  },
+  {
+   "id": "s006",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How tall is Mount Everest?",
+   "query": "What is the height of Mount Everest?"
+  },
+  {
+   "id": "s007",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who founded Apple?",
+   "query": "Which person started Apple?"
+  },
+  {
+   "id": "s008",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the boiling point of water in Celsius?",
+   "query": "At what temperature in degrees Celsius does water boil?"
+  },
+  {
+   "id": "s009",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How many days are in a leap year?",
+   "query": "What is the number of days in a leap year?"
+  },
+  {
+   "id": "s010",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Where is the Eiffel Tower?",
+   "query": "In which city is the Eiffel Tower located?"
+  },
+  {
+   "id": "s011",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the speed of light?",
+   "query": "How fast does light travel?"
+  },
+  {
+   "id": "s012",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How do I reset my password?",
+   "query": "How can I reset my password?"
+  },
+  {
+   "id": "s013",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How do I reset my password?",
+   "query": "What are the steps to reset my password?"
+  },
+  {
+   "id": "s014",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is photosynthesis?",
+   "query": "Can you explain what photosynthesis is?"
+  },
+  {
+   "id": "s015",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who painted the Mona Lisa?",
+   "query": "Who is the painter of the Mona Lisa?"
+  },
+  {
+   "id": "s016",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the largest planet in the solar system?",
+   "query": "Which planet in our solar system is the biggest?"
+  },
+  {
+   "id": "s017",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How many continents are there?",
+   "query": "What is the number of continents?"
+  },
+  {
+   "id": "s018",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the square root of 144?",
+   "query": "What's the square root of 144?"
+  },
+  {
+   "id": "s019",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who was the first president of the United States?",
+   "query": "Who was the first President of the USA?"
+  },
+  {
+   "id": "s020",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the chemical symbol for gold?",
+   "query": "Which chemical symbol represents gold?"
+  },
+  {
+   "id": "s021",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How long does it take to boil an egg?",
+   "query": "How many minutes does it take to boil an egg?"
+  },
+  {
+   "id": "s022",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What does CPU stand for?",
+   "query": "What is the full form of CPU?"
+  },
+  {
+   "id": "s023",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Is Paris the capital of France?",
+   "query": "Is the capital of France Paris?"
+  },
+  {
+   "id": "s024",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is 15 percent of 200?",
+   "query": "What is 15% of 200?"
+  },
+  {
+   "id": "s025",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How many players are on a soccer team?",
+   "query": "How many players does a soccer team have?"
+  },
+  {
+   "id": "s026",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What language is spoken in Brazil?",
+   "query": "Which language do people speak in Brazil?"
+  },
+  {
+   "id": "s027",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How do I install Python 3 on Windows?",
+   "query": "How can I install Python 3 on Windows?"
+  },
+  {
+   "id": "s028",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How do I enable two-factor authentication?",
+   "query": "How do I turn on two-factor authentication?"
+  },
+  {
+   "id": "s029",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the difference between a list and a tuple in Python?",
+   "query": "How is a list different from a tuple in Python?"
+  },
+  {
+   "id": "s030",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who discovered penicillin?",
+   "query": "Who was the discoverer of penicillin?"
+  },
+  {
+   "id": "s031",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What time zone is India in?",
+   "query": "Which time zone does India use?"
+  },
+  {
+   "id": "s032",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the freezing point of water in Fahrenheit?",
+   "query": "At what temperature in Fahrenheit does water freeze?"
+  },
+  {
+   "id": "s033",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Define machine learning",
+   "query": "What is machine learning?"
+  },
+  {
+   "id": "s034",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the meaning of the word ephemeral?",
+   "query": "What does ephemeral mean?"
+  },
+  {
+   "id": "s035",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Who is the author of Pride and Prejudice?",
+   "query": "Who wrote Pride and Prejudice?"
+  },
+  {
+   "id": "s036",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "Where is the Great Wall of China?",
+   "query": "Where's the Great Wall of China located?"
+  },
+  {
+   "id": "s037",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How many ounces are in a pound?",
+   "query": "How many ounces make a pound?"
+  },
+  {
+   "id": "s038",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the largest ocean on Earth?",
+   "query": "Which is the biggest ocean on Earth?"
+  },
+  {
+   "id": "s039",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "How do I cancel my subscription?",
+   "query": "How can I cancel my subscription?"
+  },
+  {
+   "id": "s040",
+   "category": "paraphrase",
+   "label": "same",
+   "cached": "What is the currency of Japan?",
+   "query": "Which currency does Japan use?"
+  },
+  {
+   "id": "s041",
+   "category": "units_equivalent",
+   "label": "same",
+   "cached": "Convert 10 km to miles",
+   "query": "How many miles is 10 kilometers?"
+  },
+  {
+   "id": "s042",
+   "category": "units_equivalent",
+   "label": "same",
+   "cached": "Convert 5 kg to pounds",
+   "query": "How many pounds is 5 kilograms?"
+  },
+  {
+   "id": "s043",
+   "category": "formatting",
+   "label": "same",
+   "cached": "Who wrote Hamlet?",
+   "query": "who wrote hamlet"
+  },
+  {
+   "id": "s044",
+   "category": "formatting",
+   "label": "same",
+   "cached": "What is the capital of France?",
+   "query": "WHAT IS THE CAPITAL OF FRANCE"
+  },
+  {
+   "id": "s045",
+   "category": "formatting",
+   "label": "same",
+   "cached": "What is the capital of Australia?",
+   "query": "capital of australia"
+  },
+  {
+   "id": "d046",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who wrote Hamlet?",
+   "query": "Who wrote Macbeth?"
+  },
+  {
+   "id": "d047",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is the capital of France?",
+   "query": "What is the capital of Germany?"
+  },
+  {
+   "id": "d048",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "How tall is Mount Everest?",
+   "query": "How tall is K2?"
+  },
+  {
+   "id": "d049",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who founded Apple?",
+   "query": "Who founded Microsoft?"
+  },
+  {
+   "id": "d050",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who is the CEO of Tesla?",
+   "query": "Who is the CEO of Apple?"
+  },
+  {
+   "id": "d051",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What language is spoken in Brazil?",
+   "query": "What language is spoken in Argentina?"
+  },
+  {
+   "id": "d052",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is the currency of Japan?",
+   "query": "What is the currency of India?"
+  },
+  {
+   "id": "d053",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who painted the Mona Lisa?",
+   "query": "Who painted the Starry Night?"
+  },
+  {
+   "id": "d054",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is the chemical symbol for gold?",
+   "query": "What is the chemical symbol for silver?"
+  },
+  {
+   "id": "d055",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is the capital of Australia?",
+   "query": "What is the capital of Austria?"
+  },
+  {
+   "id": "d056",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who discovered penicillin?",
+   "query": "Who discovered insulin?"
+  },
+  {
+   "id": "d057",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What time zone is India in?",
+   "query": "What time zone is Japan in?"
+  },
+  {
+   "id": "d058",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "How do I install Python on Windows?",
+   "query": "How do I install Python on Linux?"
+  },
+  {
+   "id": "d059",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is machine learning?",
+   "query": "What is deep learning?"
+  },
+  {
+   "id": "d060",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What is C++?",
+   "query": "What is C#?"
+  },
+  {
+   "id": "d061",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "Who wrote Pride and Prejudice?",
+   "query": "Who wrote Sense and Sensibility?"
+  },
+  {
+   "id": "d062",
+   "category": "entity_swap",
+   "label": "different",
+   "cached": "What does CPU stand for?",
+   "query": "What does GPU stand for?"
+  },
+  {
+   "id": "d063",
+   "category": "number_change",
+   "label": "different",
+   "cached": "Reset password for 3 users",
+   "query": "Reset password for 5 users"
+  },
+  {
+   "id": "d064",
+   "category": "number_change",
+   "label": "different",
+   "cached": "What is 15 percent of 200?",
+   "query": "What is 25 percent of 200?"
+  },
+  {
+   "id": "d065",
+   "category": "number_change",
+   "label": "different",
+   "cached": "What is the square root of 144?",
+   "query": "What is the square root of 169?"
+  },
+  {
+   "id": "d066",
+   "category": "number_change",
+   "label": "different",
+   "cached": "How many days are in 3 weeks?",
+   "query": "How many days are in 4 weeks?"
+  },
+  {
+   "id": "d067",
+   "category": "number_change",
+   "label": "different",
+   "cached": "Convert 10 km to miles",
+   "query": "Convert 20 km to miles"
+  },
+  {
+   "id": "d068",
+   "category": "number_change",
+   "label": "different",
+   "cached": "Convert 100 USD to INR",
+   "query": "Convert 1000 USD to INR"
+  },
+  {
+   "id": "d069",
+   "category": "number_change",
+   "label": "different",
+   "cached": "What is 7 times 8?",
+   "query": "What is 7 times 9?"
+  },
+  {
+   "id": "d070",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "Convert 10 km to miles",
+   "query": "Convert 10 miles to km"
+  },
+  {
+   "id": "d071",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "Convert 5 kg to pounds",
+   "query": "Convert 5 pounds to kg"
+  },
+  {
+   "id": "d072",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "What is 100 USD in INR?",
+   "query": "What is 100 INR in USD?"
+  },
+  {
+   "id": "d073",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "What is 20 Celsius in Fahrenheit?",
+   "query": "What is 20 Fahrenheit in Celsius?"
+  },
+  {
+   "id": "d074",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "What is the boiling point of water in Celsius?",
+   "query": "What is the boiling point of water in Fahrenheit?"
+  },
+  {
+   "id": "d075",
+   "category": "unit_direction",
+   "label": "different",
+   "cached": "Convert 10 km to miles",
+   "query": "Convert 10 km to meters"
+  },
+  {
+   "id": "d076",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "How do I enable 2FA?",
+   "query": "How do I disable 2FA?"
+  },
+  {
+   "id": "d077",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "Is Paris the capital of France?",
+   "query": "Is Paris not the capital of France?"
+  },
+  {
+   "id": "d078",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "Is dark mode on by default?",
+   "query": "Is dark mode off by default?"
+  },
+  {
+   "id": "d079",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "How do I lock my account?",
+   "query": "How do I unlock my account?"
+  },
+  {
+   "id": "d080",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "Does the free plan include API access?",
+   "query": "Does the free plan not include API access?"
+  },
+  {
+   "id": "d081",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "How do I increase the font size?",
+   "query": "How do I decrease the font size?"
+  },
+  {
+   "id": "d082",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "How do I install the app?",
+   "query": "How do I uninstall the app?"
+  },
+  {
+   "id": "d083",
+   "category": "negation_antonym",
+   "label": "different",
+   "cached": "When does the store open?",
+   "query": "When does the store close?"
+  },
+  {
+   "id": "d084",
+   "category": "ordinal_superlative",
+   "label": "different",
+   "cached": "Who was the first president of the United States?",
+   "query": "Who was the second president of the United States?"
+  },
+  {
+   "id": "d085",
+   "category": "ordinal_superlative",
+   "label": "different",
+   "cached": "What is the largest planet in the solar system?",
+   "query": "What is the smallest planet in the solar system?"
+  },
+  {
+   "id": "d086",
+   "category": "ordinal_superlative",
+   "label": "different",
+   "cached": "What is the highest mountain in the world?",
+   "query": "What is the second highest mountain in the world?"
+  },
+  {
+   "id": "d087",
+   "category": "ordinal_superlative",
+   "label": "different",
+   "cached": "What is the longest river in the world?",
+   "query": "What is the shortest river in the world?"
+  },
+  {
+   "id": "d088",
+   "category": "ordinal_superlative",
+   "label": "different",
+   "cached": "What is the largest ocean on Earth?",
+   "query": "What is the smallest ocean on Earth?"
+  },
+  {
+   "id": "d089",
+   "category": "version",
+   "label": "different",
+   "cached": "How do I install Python 3?",
+   "query": "How do I install Python 2?"
+  },
+  {
+   "id": "d090",
+   "category": "version",
+   "label": "different",
+   "cached": "What's new in iOS 17?",
+   "query": "What's new in iOS 16?"
+  },
+  {
+   "id": "d091",
+   "category": "version",
+   "label": "different",
+   "cached": "How do I upgrade to Windows 11?",
+   "query": "How do I upgrade to Windows 10?"
+  },
+  {
+   "id": "d092",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "Who founded Apple?",
+   "query": "When was Apple founded?"
+  },
+  {
+   "id": "d093",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "Who wrote Hamlet?",
+   "query": "When was Hamlet written?"
+  },
+  {
+   "id": "d094",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "Who wrote Hamlet?",
+   "query": "Why did Shakespeare write Hamlet?"
+  },
+  {
+   "id": "d095",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "What is the capital of France?",
+   "query": "What is the population of France?"
+  },
+  {
+   "id": "d096",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "How tall is Mount Everest?",
+   "query": "How old is Mount Everest?"
+  },
+  {
+   "id": "d097",
+   "category": "intent_change",
+   "label": "different",
+   "cached": "What is the boiling point of water in Celsius?",
+   "query": "What is the freezing point of water in Celsius?"
+  },
+  {
+   "id": "d098",
+   "category": "scope_qualifier",
+   "label": "different",
+   "cached": "Who founded Apple?",
+   "query": "Who founded Apple in 2020?"
+  },
+  {
+   "id": "d099",
+   "category": "scope_qualifier",
+   "label": "different",
+   "cached": "How do I reset my password?",
+   "query": "How do I reset my password on iPhone?"
+  },
+  {
+   "id": "d100",
+   "category": "scope_qualifier",
+   "label": "different",
+   "cached": "What is the best programming language?",
+   "query": "What is the best programming language for beginners?"
+  },
+  {
+   "id": "d101",
+   "category": "scope_qualifier",
+   "label": "different",
+   "cached": "How do I cancel my subscription?",
+   "query": "How do I cancel my subscription and get a refund?"
+  },
+  {
+   "id": "d102",
+   "category": "scope_qualifier",
+   "label": "different",
+   "cached": "What is the tax rate?",
+   "query": "What is the tax rate in India?"
+  },
+  {
+   "id": "d103",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "Flights from Delhi to Mumbai",
+   "query": "Flights from Mumbai to Delhi"
+  },
+  {
+   "id": "d104",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "Did Google acquire YouTube?",
+   "query": "Did YouTube acquire Google?"
+  },
+  {
+   "id": "d105",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "How do I transfer money from savings to checking?",
+   "query": "How do I transfer money from checking to savings?"
+  },
+  {
+   "id": "d106",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "Is Python faster than Java?",
+   "query": "Is Java faster than Python?"
+  },
+  {
+   "id": "d107",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "Did Brazil beat Germany?",
+   "query": "Did Germany beat Brazil?"
+  },
+  {
+   "id": "d108",
+   "category": "direction_roles",
+   "label": "different",
+   "cached": "Train from Chennai to Bangalore",
+   "query": "Train from Bangalore to Chennai"
+  },
+  {
+   "id": "d109",
+   "category": "symbols",
+   "label": "different",
+   "cached": "Is x > 5?",
+   "query": "Is x < 5?"
+  },
+  {
+   "id": "d110",
+   "category": "symbols",
+   "label": "different",
+   "cached": "What is 2+3?",
+   "query": "What is 2-3?"
+  },
+  {
+   "id": "d111",
+   "category": "symbols",
+   "label": "different",
+   "cached": "What is 5 minus 3?",
+   "query": "What is 3 minus 5?"
+  },
+  {
+   "id": "d112",
+   "category": "symbols",
+   "label": "different",
+   "cached": "Divide 10 by 2",
+   "query": "Divide 2 by 10"
+  },
+  {
+   "id": "d113",
+   "category": "time_sensitive",
+   "label": "different",
+   "cached": "What is the weather today?",
+   "query": "What is the weather today?"
+  },
+  {
+   "id": "d114",
+   "category": "time_sensitive",
+   "label": "different",
+   "cached": "What is the latest version of Python?",
+   "query": "What is the latest version of Python?"
+  },
+  {
+   "id": "d115",
+   "category": "time_sensitive",
+   "label": "different",
+   "cached": "Who is the current president of the US?",
+   "query": "Who is the current US president?"
+  },
+  {
+   "id": "d116",
+   "category": "time_sensitive",
+   "label": "different",
+   "cached": "What is the price of Bitcoin right now?",
+   "query": "What is the price of Bitcoin right now?"
+  }
+ ]
+}
