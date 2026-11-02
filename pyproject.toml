@@ -3,7 +3,7 @@ requires = ["setuptools>=67", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "semantic-cache"
+name = "semantic-cache-guard"
 version = "0.3.0"
 description = "Semantic caching layer for LLM calls — match by meaning, not exact text."
 readme = "README.md"

@@ -45,6 +45,6 @@ Thumbs.db
 .env.*
 !.env.example
 scratch/
-scratch/
 benchmarks/data/
 *.npy
+eval_out.json
