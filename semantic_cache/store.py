@@ -329,7 +329,21 @@ class VectorIndex:
         eligible = np.flatnonzero(scores >= float(min_similarity))
         if eligible.size == 0:
             return [], []
-        order = eligible[np.argsort(scores[eligible])[::-1][:top_k]]
+        # Select a small candidate set in linear time instead of sorting the
+        # entire cache. Keep the legacy ordering for tied scores: unstable
+        # argsort can otherwise choose different entries after partitioning.
+        selected = eligible
+        if eligible.size >= 2048 and 0 < top_k < eligible.size:
+            eligible_scores = scores[eligible]
+            positions = np.argpartition(eligible_scores, -top_k)[-top_k:]
+            top_scores = eligible_scores[positions]
+            cutoff = top_scores.min()
+            if (
+                np.unique(top_scores).size == top_k
+                and np.count_nonzero(eligible_scores == cutoff) == 1
+            ):
+                selected = eligible[positions]
+        order = selected[np.argsort(scores[selected])[::-1][:top_k]]
         return [self.ids[int(i)] for i in order], [float(scores[int(i)]) for i in order]
 
 

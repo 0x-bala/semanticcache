@@ -362,9 +362,16 @@ To reproduce:
 
 ```bash
 python tests/benchmark.py                        # offline speed, no keys
+python benchmarks/vector_search.py              # synthetic exact top-k vs full sort
 python benchmarks/real_embeddings.py --part 12   # real-embedding speed and accuracy
 python benchmarks/guard_rules.py                 # which guard rules block which pairs
 ```
+
+The vector-search benchmark uses seeded random vectors, checks IDs and scores against
+the original full-sort algorithm, and reports median retrieval latency as JSON. It needs
+no model or network access. Use `--sizes`, `--dimensions`, `--queries` and `--top-k` to
+adjust the workload. These timings exclude embeddings, SQLite and guard evaluation;
+reference agreement measures retrieval correctness, not semantic answer accuracy.
 
 ## Limitations
 
