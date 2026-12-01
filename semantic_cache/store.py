@@ -23,6 +23,7 @@ from __future__ import annotations
 import atexit
 import hashlib
 import logging
+import math
 import sqlite3
 import threading
 import time
@@ -82,7 +83,12 @@ def _validate_namespace(ns: str) -> str:
 
 def _validate_ttl(ttl: float | None) -> None:
     if ttl is not None:
-        if not isinstance(ttl, (int, float)) or ttl <= 0:
+        if (
+            isinstance(ttl, bool)
+            or not isinstance(ttl, (int, float))
+            or not math.isfinite(ttl)
+            or ttl <= 0
+        ):
             raise ValueError(f"ttl must be a positive number, got {ttl!r}")
         if ttl > _MAX_TTL:
             raise ValueError(f"ttl exceeds maximum of {_MAX_TTL} seconds")
