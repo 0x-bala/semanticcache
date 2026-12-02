@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 
 
@@ -46,8 +47,11 @@ class CacheContext:
         )
         if not all(isinstance(value, str) and value for value in string_values):
             raise ValueError("all string CacheContext fields must be non-empty strings")
-        if self.temperature is not None and not isinstance(self.temperature, (int, float)):
-            raise TypeError("temperature must be a number or None")
+        if self.temperature is not None:
+            if isinstance(self.temperature, bool) or not isinstance(self.temperature, (int, float)):
+                raise TypeError("temperature must be a number or None")
+            if not math.isfinite(self.temperature):
+                raise ValueError("temperature must be finite")
         if not isinstance(self.prefix, str) or not self.prefix:
             raise ValueError("prefix must be a non-empty string")
 
