@@ -54,6 +54,10 @@ class CacheContext:
                 raise ValueError("temperature must be finite")
         if not isinstance(self.prefix, str) or not self.prefix:
             raise ValueError("prefix must be a non-empty string")
+        # The store accepts namespaces up to 256 characters. Reserve one
+        # separator and the 32-character digest so generated values are usable.
+        if len(self.prefix) > 223:
+            raise ValueError("prefix must not exceed 223 characters")
 
         encoded = json.dumps(
             values, sort_keys=True, separators=(",", ":"), default=str
