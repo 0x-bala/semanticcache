@@ -133,6 +133,10 @@ class HashingEmbedder:
     default_threshold = 0.90
 
     def __init__(self, dim: int = 1024, ngram: int = 3) -> None:
+        if isinstance(dim, bool) or not isinstance(dim, int):
+            raise TypeError("dim must be an integer")
+        if isinstance(ngram, bool) or not isinstance(ngram, int):
+            raise TypeError("ngram must be an integer")
         if not (_MIN_DIM <= dim <= _MAX_DIM):
             raise ValueError(f"dim must be between {_MIN_DIM} and {_MAX_DIM}, got {dim}")
         if ngram < 1:
