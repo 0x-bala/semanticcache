@@ -239,6 +239,8 @@ class EmbeddingLRUCache:
         import collections
         import threading
 
+        if isinstance(capacity, bool) or not isinstance(capacity, int):
+            raise TypeError("capacity must be an integer")
         self.capacity = max(1, capacity)
         self._lock = threading.Lock()
         self._cache: collections.OrderedDict[tuple[str, str], np.ndarray] = (
@@ -273,6 +275,15 @@ class EmbeddingLRUCache:
         """Clear all cached embeddings."""
         with self._lock:
             self._cache.clear()
+
+    def resize(self, capacity: int) -> None:
+        """Set a positive capacity and retain the most recently used vectors."""
+        if isinstance(capacity, bool) or not isinstance(capacity, int) or capacity < 1:
+            raise ValueError("capacity must be a positive integer")
+        with self._lock:
+            self.capacity = capacity
+            while len(self._cache) > capacity:
+                self._cache.popitem(last=False)
 
 
 def _normalize_vec(v: np.ndarray) -> np.ndarray:
