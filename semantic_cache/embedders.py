@@ -243,6 +243,7 @@ class EmbeddingLRUCache:
             raise TypeError("capacity must be an integer")
         self.capacity = max(1, capacity)
         self._lock = threading.Lock()
+        self._hits = self._misses = self._evictions = 0
         self._cache: collections.OrderedDict[tuple[str, str], np.ndarray] = (
             collections.OrderedDict()
         )
@@ -252,8 +253,10 @@ class EmbeddingLRUCache:
         key = (embedder_name, normalized_text)
         with self._lock:
             if key in self._cache:
+                self._hits += 1
                 self._cache.move_to_end(key)
                 return self._cache[key].copy()
+            self._misses += 1
         return None
 
     def put(self, embedder_name: str, normalized_text: str, vec: np.ndarray) -> None:
@@ -265,16 +268,27 @@ class EmbeddingLRUCache:
             else:
                 if len(self._cache) >= self.capacity:
                     self._cache.popitem(last=False)
+                    self._evictions += 1
             self._cache[key] = vec.copy()
 
     def __len__(self) -> int:
         with self._lock:
             return len(self._cache)
 
-    def clear(self) -> None:
-        """Clear all cached embeddings."""
+    def clear(self, *, reset_stats: bool = True) -> None:
+        """Clear embeddings and, by default, reset hit/miss/eviction counters."""
         with self._lock:
             self._cache.clear()
+            if reset_stats:
+                self._hits = self._misses = self._evictions = 0
+
+    def cache_info(self) -> dict[str, int]:
+        """Return an atomic snapshot of capacity, occupancy and usage counters."""
+        with self._lock:
+            return {
+                "capacity": self.capacity, "size": len(self._cache),
+                "hits": self._hits, "misses": self._misses, "evictions": self._evictions,
+            }
 
     def resize(self, capacity: int) -> None:
         """Set a positive capacity and retain the most recently used vectors."""
@@ -284,6 +298,7 @@ class EmbeddingLRUCache:
             self.capacity = capacity
             while len(self._cache) > capacity:
                 self._cache.popitem(last=False)
+                self._evictions += 1
 
 
 def _normalize_vec(v: np.ndarray) -> np.ndarray:
