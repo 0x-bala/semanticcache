@@ -361,7 +361,15 @@ class OpenAIEmbedder:
         if self.dimensions and "text-embedding-3" in self.model_name:
             kwargs["dimensions"] = self.dimensions
         response = self.client.embeddings.create(**kwargs)
-        sorted_data = sorted(response.data, key=lambda item: getattr(item, "index", 0))
+        data = list(response.data)
+        indices = [getattr(item, "index", None) for item in data]
+        if (
+            len(data) != len(texts)
+            or any(isinstance(i, bool) or not isinstance(i, int) for i in indices)
+            or sorted(indices) != list(range(len(texts)))
+        ):
+            raise ValueError("embedding response must contain exactly one index per input")
+        sorted_data = sorted(data, key=lambda item: item.index)
         return [
             validate_embedding(
                 _normalize_vec(np.asarray(item.embedding, dtype=np.float32)), self.dimensions
