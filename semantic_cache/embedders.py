@@ -618,25 +618,35 @@ class OllamaEmbedder:
             return []
         for t in texts:
             _validate_text(t)
+        active = [i for i, text in enumerate(texts) if text.strip()]
+        results = [np.zeros(self.dimensions, dtype=np.float32) for _ in texts]
+        if not active:
+            return results
+        active_texts = [texts[i] for i in active]
         try:
             res = self._post_json(
                 "/api/embed",
                 {
                     "model": self.model_name,
-                    "input": texts,
+                    "input": active_texts,
                     "keep_alive": self.keep_alive,
                 },
             )
             embeddings = res.get("embeddings")
-            if embeddings and len(embeddings) == len(texts):
-                return [
+            if embeddings and len(embeddings) == len(active):
+                vectors = [
                     validate_embedding(
                         _normalize_vec(np.asarray(vec, dtype=np.float32)), self.dimensions
                     )
                     for vec in embeddings
                 ]
+                for position, vector in zip(active, vectors):
+                    results[position] = vector
+                return results
         except OllamaNotFoundError:
             pass  # fall back to per-text embed() below
-        return [self.embed(t) for t in texts]
+        for position in active:
+            results[position] = self.embed(texts[position])
+        return results
 
 
