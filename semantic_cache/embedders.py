@@ -489,6 +489,19 @@ class OllamaEmbedder:
         timeout: float = 30.0,
         keep_alive: str = "30m",
     ) -> None:
+        if dimensions is not None and (
+            isinstance(dimensions, bool)
+            or not isinstance(dimensions, int)
+            or not 1 <= dimensions <= _MAX_DIM
+        ):
+            raise ValueError(f"dimensions must be an integer in [1, {_MAX_DIM}] or None")
+        if (
+            isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float))
+            or not np.isfinite(timeout)
+            or timeout <= 0
+        ):
+            raise ValueError("timeout must be a positive finite number")
         self.model_name = model_name
         self.base_url = _resolve_ollama_base_url(base_url)
         self.timeout = timeout
