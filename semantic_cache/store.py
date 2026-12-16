@@ -416,10 +416,28 @@ class SQLiteStore:
         ann_backend: str | None = None,
         eviction_policy: str = "lru",
     ) -> None:
-        if embedding_dim is not None and embedding_dim < 1:
+        if embedding_dim is not None and (
+            isinstance(embedding_dim, bool)
+            or not isinstance(embedding_dim, int)
+            or embedding_dim < 1
+        ):
             raise ValueError("embedding_dim must be a positive integer or None")
-        if max_entries is not None and (not isinstance(max_entries, int) or max_entries < 1):
+        if max_entries is not None and (
+            isinstance(max_entries, bool)
+            or not isinstance(max_entries, int)
+            or max_entries < 1
+        ):
             raise ValueError("max_entries must be a positive integer or None")
+        if (
+            isinstance(ann_threshold, bool)
+            or not isinstance(ann_threshold, int)
+            or ann_threshold < 1
+        ):
+            raise ValueError("ann_threshold must be a positive integer")
+        if ann_backend not in (None, "auto", "faiss", "hnswlib"):
+            raise ValueError("ann_backend must be None, 'auto', 'faiss' or 'hnswlib'")
+        if not isinstance(eviction_policy, str):
+            raise ValueError("eviction_policy must be 'lru', 'lfu' or 'fifo'")
         self._path = path
         self._embedding_dim = embedding_dim
         self._max_entries = max_entries
