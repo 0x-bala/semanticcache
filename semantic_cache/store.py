@@ -921,6 +921,23 @@ class SQLiteStore:
                 return []
 
             now = time.time()
+            if any(
+                (entry := self._entries.get(eid)) is None
+                or (entry.expires_at is not None and entry.expires_at <= now)
+                for eid in candidate_ids
+            ):
+                # Expiry can occur after an index was loaded. Compact once and
+                # refill top-k so expired nearest neighbours cannot hide live
+                # candidates. Leave database retention to invalidate_expired().
+                stale_ids = {
+                    eid for eid in vindex.ids
+                    if (entry := self._entries.get(eid)) is None
+                    or (entry.expires_at is not None and entry.expires_at <= now)
+                }
+                vindex.remove_ids(stale_ids)
+                candidate_ids, scores = vindex.search(
+                    embedding, top_k=top_k, min_similarity=float(min_similarity)
+                )
             results: list[Entry] = []
             for eid, score in zip(candidate_ids, scores):
                 entry = self._entries.get(eid)
