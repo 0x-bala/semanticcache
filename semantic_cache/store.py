@@ -29,7 +29,7 @@ import threading
 import time
 import weakref
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import numpy as np
@@ -807,7 +807,7 @@ class SQLiteStore:
                 return None
             if entry.expires_at is not None and entry.expires_at <= now:
                 return None
-            return Entry(id=entry.id, query=entry.query, response=entry.response, score=1.0)
+            return replace(entry, score=1.0)
 
     # ------------------------------------------------------------------
     # Index loading (internal)
@@ -945,14 +945,7 @@ class SQLiteStore:
                     continue
                 if entry.expires_at is not None and entry.expires_at <= now:
                     continue
-                results.append(
-                    Entry(
-                        id=entry.id,
-                        query=entry.query,
-                        response=entry.response,
-                        score=float(score),
-                    )
-                )
+                results.append(replace(entry, score=float(score)))
             return results
 
     def search(
