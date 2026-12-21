@@ -59,15 +59,24 @@ DEFAULT_DATASET = [
 def load_dataset_from_csv(csv_path: str) -> list[LabeledPair]:
     """Load prompt pairs from a CSV file (query_a, query_b, should_hit)."""
     pairs: list[LabeledPair] = []
-    with open(csv_path, encoding="utf-8") as f:
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            raise ValueError("dataset CSV must have a header")
+        reader.fieldnames = [name.strip() for name in reader.fieldnames]
         for row in reader:
+            if not any(value and str(value).strip() for value in row.values()):
+                continue
             q_a = row.get("query_a") or row.get("query1") or row.get("new_query") or ""
             q_b = row.get("query_b") or row.get("query2") or row.get("cached_query") or ""
-            label_val = row.get("should_hit") or row.get("label") or row.get("match") or "false"
-            should_hit = str(label_val).strip().lower() in ("true", "1", "yes", "y", "hit")
-            if q_a and q_b:
-                pairs.append(LabeledPair(q_a.strip(), q_b.strip(), should_hit))
+            label_val = row.get("should_hit") or row.get("label") or row.get("match") or ""
+            label = str(label_val).strip().lower()
+            if not q_a.strip() or not q_b.strip():
+                raise ValueError(f"CSV line {reader.line_num}: both queries are required")
+            if label not in ("true", "1", "yes", "y", "hit", "false", "0", "no", "n", "miss"):
+                raise ValueError(f"CSV line {reader.line_num}: invalid should_hit label {label!r}")
+            should_hit = label in ("true", "1", "yes", "y", "hit")
+            pairs.append(LabeledPair(q_a.strip(), q_b.strip(), should_hit))
     return pairs
 
 
