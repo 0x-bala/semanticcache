@@ -101,6 +101,13 @@ def evaluate_dataset(
     step: float = 0.02,
 ) -> tuple[list[MetricRow], float | None, float | None]:
     """Evaluate accuracy across thresholds [0.70 .. 0.98] with and without guard."""
+    if (
+        isinstance(step, bool) or not isinstance(step, (int, float))
+        or not np.isfinite(step) or step < 0.0001
+    ):
+        raise ValueError("step must be finite and at least 0.0001")
+    if not pairs:
+        raise ValueError("dataset must contain at least one labeled pair")
     if embedder is None:
         embedder = HashingEmbedder(dim=1024)
 
@@ -299,9 +306,15 @@ def main() -> None:
         ),
     )
     args = parser.parse_args()
+    if not np.isfinite(args.step) or args.step < 0.0001:
+        parser.error("--step must be finite and at least 0.0001")
+    if not (0.0 <= args.min_precision <= 1.0):
+        parser.error("--min-precision must be between 0 and 1")
 
     # 1. Dataset loading & CSV validation
-    if args.csv and os.path.exists(args.csv):
+    if args.csv:
+        if not os.path.isfile(args.csv):
+            parser.error(f"dataset CSV does not exist: {args.csv}")
         print(f"Loading dataset from: {args.csv}")
         dataset = load_dataset_from_csv(args.csv)
     else:
@@ -326,8 +339,6 @@ def main() -> None:
     else:
         embedder = HashingEmbedder()
 
-    if not (0.0 <= args.min_precision <= 1.0):
-        parser.error("--min-precision must be between 0 and 1")
     rows, lowest_ng, lowest_g = evaluate_dataset(dataset, embedder=embedder, step=args.step)
     print_report(rows, lowest_ng, lowest_g, len(dataset), min_precision=args.min_precision)
 
