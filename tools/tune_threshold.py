@@ -113,12 +113,19 @@ def evaluate_dataset(
 
     # Pre-embed and pre-compute similarity & guard verdict
     cached_evals = []
+    vectors: dict[str, np.ndarray] = {}
+    verdicts: dict[tuple[str, str], GuardVerdict] = {}
     for pair in pairs:
-        v_a = validate_embedding(embedder.embed(pair.query_a))
-        v_b = validate_embedding(embedder.embed(pair.query_b))
+        for text in (pair.query_a, pair.query_b):
+            if text not in vectors:
+                # Some custom embedders reuse a mutable output buffer.
+                vectors[text] = validate_embedding(embedder.embed(text)).copy()
+        v_a, v_b = vectors[pair.query_a], vectors[pair.query_b]
         sim = float(v_a @ v_b)
-        guard_res = check_match(pair.query_a, pair.query_b)
-        cached_evals.append((pair, sim, guard_res.verdict))
+        key = (pair.query_a, pair.query_b)
+        if key not in verdicts:
+            verdicts[key] = check_match(*key).verdict
+        cached_evals.append((pair, sim, verdicts[key]))
 
     thresholds = [round(t, 4) for t in np.arange(0.70, 0.985, step)]
     rows: list[MetricRow] = []

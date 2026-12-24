@@ -45,3 +45,38 @@ def test_missing_explicit_csv_does_not_fall_back_to_demo_data(tmp_path, monkeypa
         main()
     assert error.value.code == 2
     assert "does not exist" in capsys.readouterr().err
+
+
+def test_evaluation_embeds_unique_text_once_without_changing_pair_weights():
+    from semantic_cache import HashingEmbedder
+
+    class CountingEmbedder:
+        def __init__(self):
+            self.calls = []
+            self.base = HashingEmbedder(dim=64)
+
+        def embed(self, text):
+            self.calls.append(text)
+            return self.base.embed(text)
+
+    embedder = CountingEmbedder()
+    pair = LabeledPair("capital of France", "capital of France", True)
+    rows, _, _ = evaluate_dataset([pair] * 100, embedder=embedder)
+    assert embedder.calls == [pair.query_a]
+    assert all(row.hit_rate_no_guard == 1.0 for row in rows)
+    assert all(row.recall_no_guard == 1.0 for row in rows)
+
+
+def test_evaluation_copies_reused_embedder_buffers():
+    import numpy as np
+
+    class ReusedBuffer:
+        vector = np.zeros(4, dtype=np.float32)
+
+        def embed(self, text):
+            self.vector[:] = 0
+            self.vector[0 if text == "one" else 1] = 1
+            return self.vector
+
+    rows, _, _ = evaluate_dataset([LabeledPair("one", "two", False)], embedder=ReusedBuffer())
+    assert all(row.hit_rate_no_guard == 0 for row in rows)
