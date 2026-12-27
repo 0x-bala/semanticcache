@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import os
 import pathlib
 import sys
@@ -214,6 +215,22 @@ def _f_beta(precision: float, recall: float, beta: float = 0.5) -> float:
     return (1.0 + beta * beta) * precision * recall / denom
 
 
+def recommend_threshold(rows: list[MetricRow], min_precision: float = 0.99) -> MetricRow | None:
+    """Select the best precision-constrained F0.5 row with zero wrong hits."""
+    if not 0.0 <= min_precision <= 1.0:
+        raise ValueError("min_precision must be between 0 and 1")
+    safe_rows = [
+        row for row in rows
+        if row.wrong_hits_guard == 0 and row.precision_guard >= min_precision
+    ]
+    return max(
+        safe_rows,
+        key=lambda row: (_f_beta(row.precision_guard, row.recall_guard, 0.5),
+                         row.hit_rate_guard, -row.threshold),
+        default=None,
+    )
+
+
 def print_report(
     rows: list[MetricRow],
     lowest_ng: float | None,
@@ -255,20 +272,8 @@ def print_report(
     print(f" Lowest threshold with 0 wrong hits WITH guard    : {lowest_g_str}")
 
     # Pure data-driven recommendation from the table (no hard-coded ranges)
-    safe_rows = [
-        r for r in rows
-        if r.wrong_hits_guard == 0 and r.precision_guard >= min_precision
-    ]
-    if safe_rows:
-        # Prefer precision-constrained F0.5, then hit rate, then the lower threshold.
-        optimal_row = max(
-            safe_rows,
-            key=lambda r: (
-                _f_beta(r.precision_guard, r.recall_guard, 0.5),
-                r.hit_rate_guard,
-                -r.threshold,
-            ),
-        )
+    optimal_row = recommend_threshold(rows, min_precision)
+    if optimal_row is not None:
         print(f"\n Recommended Threshold (Data-Driven)    : {optimal_row.threshold:.2f}")
         print(f"   Hit rate with guard   : {optimal_row.hit_rate_guard:.1%}")
         print(f"   Wrong hits with guard : {optimal_row.wrong_hits_guard}")
@@ -303,6 +308,8 @@ def main() -> None:
         help="Embedder: 'hashing' (default, offline) or 'gemini' (requires GEMINI_API_KEY)",
     )
     parser.add_argument("--step", type=float, default=0.02, help="Threshold step size")
+    parser.add_argument("--json-output", type=pathlib.Path,
+                        help="Save calibration scores and recommendation as JSON")
     parser.add_argument(
         "--min-precision",
         type=float,
@@ -348,6 +355,27 @@ def main() -> None:
 
     rows, lowest_ng, lowest_g = evaluate_dataset(dataset, embedder=embedder, step=args.step)
     print_report(rows, lowest_ng, lowest_g, len(dataset), min_precision=args.min_precision)
+    if args.json_output is not None:
+        recommendation = recommend_threshold(rows, args.min_precision)
+        report = {
+            "schema_version": 1,
+            "dataset": {"kind": "csv" if args.csv else "demo", "pairs": len(dataset)},
+            "embedder": args.embedder,
+            "step": args.step,
+            "min_precision": args.min_precision,
+            "lowest_zero_wrong_no_guard": lowest_ng,
+            "lowest_zero_wrong_guard": lowest_g,
+            "recommended_threshold": recommendation.threshold if recommendation else None,
+            "thresholds": [
+                {**row._asdict(),
+                 "f0_5_guard": _f_beta(row.precision_guard, row.recall_guard),
+                 "f0_5_no_guard": _f_beta(row.precision_no_guard, row.recall_no_guard)}
+                for row in rows
+            ],
+        }
+        with args.json_output.open("w", encoding="utf-8") as output:
+            json.dump(report, output, indent=2, allow_nan=False)
+            output.write("\n")
 
 
 if __name__ == "__main__":
