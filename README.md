@@ -373,6 +373,9 @@ no model or network access. Use `--sizes`, `--dimensions`, `--queries` and `--to
 adjust the workload. These timings exclude embeddings, SQLite and guard evaluation;
 reference agreement measures retrieval correctness, not semantic answer accuracy.
 
+See the [calibration guide](docs/calibration.md) for labeled CSV evaluation, JSON
+score reports, confusion-matrix metrics and embedding-cache memory controls.
+
 ## Limitations
 
 - Single process. Each process keeps its own in-memory index and does not see entries
